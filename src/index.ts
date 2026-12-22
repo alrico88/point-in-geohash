@@ -1,3 +1,11 @@
-export { isCoordInGeohash, isPointFeatureInGeohash, isPointGeometryInGeohash } from './modules/inside';
-export { randomCoordInGeohash, randomPointFeatureInGeohash, randomPointGeometryInGeohash } from './modules/random';
-export { GeoJSONProperties, Point, Feature } from './modules/geojson';
+export {
+  isCoordInGeohash,
+  isPointFeatureInGeohash,
+  isPointGeometryInGeohash,
+} from './modules/inside.ts';
+export {
+  randomCoordInGeohash,
+  randomPointFeatureInGeohash,
+  randomPointGeometryInGeohash,
+} from './modules/random.ts';
+export type { GeoJSONProperties, Point, Feature } from './modules/geojson.ts';
