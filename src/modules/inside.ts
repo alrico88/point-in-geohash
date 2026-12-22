@@ -1,14 +1,8 @@
 import { getGeohashBBox, isPointInsideBBox } from 'bbox-helper-functions';
-import { Point, Feature } from './geojson';
+import type { Point, Feature } from './geojson.ts';
 
 /**
- * Checks if a coordinate is inside a geohash
- *
- * @export
- * @param {number} latitude Latitude
- * @param {number} longitude Longitude
- * @param {string} geohash The geohash to check
- * @return {boolean}
+ * Checks if a coordinate is inside a geohash.
  */
 export function isCoordInGeohash(latitude: number, longitude: number, geohash: string): boolean {
   const asBBox = getGeohashBBox(geohash);
@@ -17,12 +11,7 @@ export function isCoordInGeohash(latitude: number, longitude: number, geohash: s
 }
 
 /**
- * Checks if a Point Geometry is inside a geohash
- *
- * @export
- * @param {Point} pointGeom A GeoJSON Point Geometry
- * @param {string} geohash The geohash to check
- * @return {boolean}
+ * Checks if a GeoJSON Point Geometry is inside a geohash.
  */
 export function isPointGeometryInGeohash(pointGeom: Point, geohash: string): boolean {
   const [lon, lat] = pointGeom.coordinates;
@@ -31,12 +20,7 @@ export function isPointGeometryInGeohash(pointGeom: Point, geohash: string): boo
 }
 
 /**
- * Checks if a GeoJSON Point Feature is inside a geohash
- *
- * @export
- * @param {Feature<Point>} pointFeat A GeoJSON Point Feature
- * @param {string} geohash The geohash to check
- * @return {boolean}
+ * Checks if a GeoJSON Point Feature is inside a geohash.
  */
 export function isPointFeatureInGeohash(pointFeat: Feature<Point>, geohash: string): boolean {
   const [lon, lat] = pointFeat.geometry.coordinates;

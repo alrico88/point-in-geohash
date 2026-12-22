@@ -1,14 +1,14 @@
 export interface GeoJSONProperties {
-  [prop: string]: any
+  [prop: string]: unknown;
 }
 
 export interface Point {
-  type: 'Point',
-  coordinates: [number, number],
+  type: 'Point';
+  coordinates: [number, number];
 }
 
 export interface Feature<T> {
-  type: 'Feature',
-  geometry: T,
-  properties: GeoJSONProperties
+  type: 'Feature';
+  geometry: T;
+  properties: GeoJSONProperties;
 }
