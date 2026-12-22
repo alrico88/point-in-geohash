@@ -20,26 +20,30 @@ afterEach(() => {
 
 describe('random point generation', () => {
   test('randomCoordInGeohash returns a coordinate that encodes to the same geohash', () => {
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.25).mockReturnValueOnce(0.75);
+
     const [lon, lat] = randomCoordInGeohash(inputGeohash);
 
     expect(encode(lat, lon, precision)).toBe(inputGeohash);
     expect(isCoordInGeohash(lat, lon, inputGeohash)).toBe(true);
   });
 
-  test('randomCoordInGeohash maps Math.random across the geohash bbox', () => {
+  test('randomCoordInGeohash maps Math.random across each axis of the geohash bbox', () => {
     const [minLon, minLat, maxLon, maxLat] = getGeohashBBox(inputGeohash);
 
-    vi.spyOn(Math, 'random').mockReturnValue(0);
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0).mockReturnValueOnce(0);
     expect(randomCoordInGeohash(inputGeohash)).toEqual([minLon, minLat]);
 
-    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.25).mockReturnValueOnce(0.75);
     expect(randomCoordInGeohash(inputGeohash)).toEqual([
-      (minLon + maxLon) / 2,
-      (minLat + maxLat) / 2,
+      minLon + (maxLon - minLon) * 0.25,
+      minLat + (maxLat - minLat) * 0.75,
     ]);
   });
 
   test('randomPointGeometryInGeohash returns a GeoJSON Point inside the geohash', () => {
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.3).mockReturnValueOnce(0.7);
+
     const point = randomPointGeometryInGeohash(inputGeohash);
     const [lon, lat] = point.coordinates;
 
@@ -48,6 +52,8 @@ describe('random point generation', () => {
   });
 
   test('randomPointFeatureInGeohash returns a GeoJSON Feature with default empty properties', () => {
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.4).mockReturnValueOnce(0.6);
+
     const feature = randomPointFeatureInGeohash(inputGeohash);
     const [lon, lat] = feature.geometry.coordinates;
 
@@ -57,7 +63,18 @@ describe('random point generation', () => {
     expect(encode(lat, lon, precision)).toBe(inputGeohash);
   });
 
+  test('randomPointFeatureInGeohash falls back to empty properties when given null', () => {
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.5).mockReturnValueOnce(0.5);
+
+    const feature = randomPointFeatureInGeohash(inputGeohash, null);
+
+    expect(feature.properties).toEqual({});
+    expect(isPointFeatureInGeohash(feature, inputGeohash)).toBe(true);
+  });
+
   test('randomPointFeatureInGeohash attaches custom properties', () => {
+    vi.spyOn(Math, 'random').mockReturnValueOnce(0.2).mockReturnValueOnce(0.8);
+
     const properties = { id: 1, name: 'sample' };
     const feature = randomPointFeatureInGeohash(inputGeohash, properties);
 

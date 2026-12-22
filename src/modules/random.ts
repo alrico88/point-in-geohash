@@ -30,11 +30,11 @@ export function randomPointGeometryInGeohash(geohash: string): Point {
  */
 export function randomPointFeatureInGeohash(
   geohash: string,
-  properties: GeoJSONProperties = {}
+  properties?: GeoJSONProperties | null
 ): Feature<Point> {
   return {
     type: 'Feature',
     geometry: randomPointGeometryInGeohash(geohash),
-    properties,
+    properties: properties ?? {},
   };
 }
